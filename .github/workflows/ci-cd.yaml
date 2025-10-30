@@ -37,7 +37,7 @@ jobs:
         run: pnpm run compile
 
       - name: Run tests
-        run: pnpm test
+        run: xvfb-run -a pnpm test
 
   publish:
     name: Publish to Marketplace
@@ -71,7 +71,7 @@ jobs:
         run: pnpm run compile
 
       - name: Run tests (pre-publish check)
-        run: pnpm test
+        run: xvfb-run -a pnpm test
 
       - name: Package extension
         run: pnpm run package
